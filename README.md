@@ -1,69 +1,61 @@
-# Antigrav Reverb
+# Free-Verb-Plate
 
-**Antigrav Reverb** is a true stereo algorithmic reverb plugin built with the JUCE framework and C++20. It utilizes a Feedback Delay Network (FDN) architecture to create lush, modulate-able spaces ranging from small rooms to massive ethereal halls.
+**Free-Verb-Plate** is a specialized plate reverb plugin designed to emulate the lush, metallic, and dense character of classic plate reverberators. Built with JUCE and C++20, it features a tuned Feedback Delay Network (FDN) and extended modulation capabilities.
 
-## Project Structure
+## Features
 
-The project is structured as a standard CMake-based JUCE audio plugin:
+-   **Lush Plate Algorithm**: Uses a highly diffuse 8-channel FDN with prime-based delay times specifically tuned for plate characteristics (shorter, denser reflections).
+-   **Deep Modulation**: Independent LFOs for each delay line add chorus-like shimmering and prevent metallic ringing, crucial for smooth plate tails.
+-   **True Stereo**: Independent processing for Left and Right channels with cross-channel diffusion.
+-   **Presets**:
+    -   **Vocal Plate**: Bright, smooth tail perfect for vocals (1.2s decay).
+    -   **Drum Plate**: Short, punchy, and dense (0.6s decay, zero pre-delay).
+    -   **Large Plate**: massive, ethereal decay (3.5s) for cinematic textures.
 
-- **Source/**: Core C++ source code.
-  - **DSP/**: Digital Signal Processing modules (DelayLine, AllpassFilter, LFO, EarlyReflections, LateReverb).
-  - **UI/**: Plugin editor and LookAndFeel customization.
-  - **PluginProcessor**: The main audio processing entry point.
-  - **PluginEditor**: The GUI entry point.
-- **Tests/**: Unit tests for DSP components using `juce::UnitTest`.
-- **CMakeLists.txt**: Build configuration, including automatic fetching of the JUCE library.
+## Controls
 
-## Dependencies
+| Parameter | Description |
+| :--- | :--- |
+| **Decay** | RT60 decay time of the reverb tail (0.1s to 5.0s). |
+| **Pre-Delay** | Delay before the reverb onset (0ms to 200ms). |
+| **Size** | Size of the early reflection room simulation. |
+| **Diffusion** | Input diffusion density / smearing of transients. |
+| **Mix** | Dry/Wet blend (0% to 100%). |
+| **High Cut** | Low-pass filter frequency for damping high frequencies in the tail. |
+| **Low Cut** | High-pass filter frequency for cleaning up the low end. |
+| **Mod Depth** | Intensity of the delay line modulation (Chorus/Shimmer). |
+| **Mod Rate** | Speed of the modulation LFOs. |
 
-- **JUCE Framework**: Used for VST3/Standalone wrappers, audio device management, and GUI.
-  - *Version*: Fetched automatically from `master` branch via CMake `FetchContent`.
-- **C++ Standard**: C++20.
+## Installation
+
+### Windows (Easy)
+1.  Navigate to the `Installer_Package` folder (or download it).
+2.  Run `Install.bat` as Administrator.
+3.  The plugin (`Free-Verb-Plate.vst3`) will be installed to `C:\Program Files\Common Files\VST3`.
+
+### Manual Installation
+Copy the `build/FreeVerbPlate_artefacts/Release/VST3/Free-Verb-Plate.vst3` folder to your system's VST3 directory:
+-   **Windows**: `C:\Program Files\Common Files\VST3`
+-   **macOS**: `/Library/Audio/Plug-Ins/VST3`
+-   **Linux**: `~/.vst3`
 
 ## Build Instructions
 
-This project uses **CMake**. You do not need to manually download JUCE; it will be downloaded during the configure step.
-
 ### Prerequisites
-- CMake 3.22+
-- A C++20 compatible compiler (MSVC, Clang, or GCC)
-- Visual Studio 2022 (on Windows) or Ninja/Make.
+-   CMake 3.22+
+-   C++20 Compiler (MSVC, Clang, GCC)
 
 ### Building
-1. **Configure**:
-   ```bash
-   cmake -B build
-   ```
-2. **Build**:
-   ```bash
-   cmake --build build --config Debug
-   ```
-   *For Release builds, change `Debug` to `Release`.*
-
-### Artifacts
-After a successful build, artifacts are located in:
-- **VST3**: `build/AntigravReverb_artefacts/Debug/VST3/`
-- **Standalone**: `build/AntigravReverb_artefacts/Debug/Standalone/`
-- **Unit Tests**: `build/AntigravReverb_Tests_artefacts/Debug/`
-
-## Development Notes
-
-### Architecture
-The reverb engine consists of two main stages:
-1. **Early Reflections**: Multi-tap delay line simulation for spatial cues.
-2. **Late Reverb**: An 8-channel Feedback Delay Network (FDN) with:
-   - Prime number delay lengths to avoid resonance buildup.
-   - Householder mixing matrix for maximum echo density.
-   - Modulated delay lines (LFO) to add chorus/shimmer and prevent metallic ringing.
-   - High-cut and Low-cut filters in the feedback loop for damping control.
-
-### Running Tests
-To ensure DSP correctness (filters, delay lines, math):
-run the test runner executable:
 ```bash
-./build/AntigravReverb_Tests_artefacts/Debug/AntigravReverb_Tests.exe
+# Configure
+cmake -S . -B build
+
+# Build Release
+cmake --build build --config Release
 ```
 
-### Git Workflow
-- **Branching**: Feature branches recommended (e.g., `feature/new-filter`).
-- **Build Artifacts**: The `build/` directory is ignored.
+The compiled VST3 will be in `build/FreeVerbPlate_artefacts/Release/VST3/`.
+
+## License
+
+This project is licensed under the MIT License.
